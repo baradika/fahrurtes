@@ -11,6 +11,11 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\Apl02ImportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AssesmentAsesiController;
+use App\Http\Controllers\FrAk01Controller;
+use App\Http\Controllers\FrAk02Controller;
+use App\Http\Controllers\FrAk03Controller;
+use App\Http\Controllers\FrAk04Controller;
+use App\Http\Controllers\FrAk05Controller;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -85,5 +90,45 @@ Route::middleware(['auth:sanctum'])->group(function () {
         
         Route::put('/kuks/{id}', [App\Http\Controllers\FrIa01Controller::class, 'updateKuk']);
         Route::put('/groups/{id}/feedback', [App\Http\Controllers\FrIa01Controller::class, 'updateGroupFeedback']);
+    });
+
+    // Routes FR.AK.01 - Persetujuan Asesmen & Kerahasiaan
+    Route::prefix('fr-ak01')->group(function () {
+        Route::post('/', [FrAk01Controller::class, 'store']);
+        Route::get('/{id}', [FrAk01Controller::class, 'show']);
+        Route::put('/{id}', [FrAk01Controller::class, 'update']);
+        Route::delete('/{id}', [FrAk01Controller::class, 'destroy']);
+    });
+
+    // Routes FR.AK.02 - Rekaman Asesmen Kompetensi
+    Route::prefix('fr-ak02')->group(function () {
+        Route::post('/', [FrAk02Controller::class, 'store']);
+        Route::get('/{id}', [FrAk02Controller::class, 'show']);
+        Route::put('/{id}', [FrAk02Controller::class, 'update']);
+        Route::delete('/{id}', [FrAk02Controller::class, 'destroy']);
+    });
+
+    // Routes FR.AK.03 - Umpan Balik & Catatan Asesmen
+    Route::prefix('fr-ak03')->group(function () {
+        Route::post('/', [FrAk03Controller::class, 'store']);
+        Route::get('/{id}', [FrAk03Controller::class, 'show']);
+        Route::put('/{id}', [FrAk03Controller::class, 'update']);
+        Route::delete('/{id}', [FrAk03Controller::class, 'destroy']);
+    });
+
+    // Routes FR.AK.04 - Banding Asesmen
+    Route::prefix('fr-ak04')->group(function () {
+        Route::post('/', [FrAk04Controller::class, 'store']);
+        Route::get('/{id}', [FrAk04Controller::class, 'show']);
+        Route::put('/{id}', [FrAk04Controller::class, 'update']);
+        Route::delete('/{id}', [FrAk04Controller::class, 'destroy']);
+    });
+
+    // Routes FR.AK.05 - Laporan Asesmen
+    Route::prefix('fr-ak05')->group(function () {
+        Route::post('/', [FrAk05Controller::class, 'store']);
+        Route::get('/{id}', [FrAk05Controller::class, 'show']);
+        Route::put('/{id}', [FrAk05Controller::class, 'update']);
+        Route::delete('/{id}', [FrAk05Controller::class, 'destroy']);
     });
 });
